@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 256" width="960" height="256" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">graphsociety.org: source for the Graph Society website</title>
+  <desc id="desc">Graph Society banner for the graphsociety.org repository. The gs-mark and wordmark; novelty, nanotech, and nonsense, the three stages of speculative engineering; an exploded isometric drawing of the site as three plates (markdown notes, the Quartz 5 and pagecraft layout, and the backlink graph), with a signal rising through the layers and spreading across the graph; and a drawing title block.</desc>
+  <!-- Graph Society, Strange Systems Department. Self-contained: no external fonts or images. -->
+  <style>
+    .m{font-family:'Cormorant Garamond','EB Garamond',Georgia,'Times New Roman',serif;font-style:italic;fill:#1b1b19}
+    .mg{font-family:'Cormorant Garamond','EB Garamond',Georgia,'Times New Roman',serif;font-style:italic;fill:#8b8a84}
+    .c{font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;fill:#8b8a84;letter-spacing:.2em;font-size:8.5px}
+    .ci{font-family:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;fill:#1b1b19;letter-spacing:.2em;font-size:8.5px}
+    .ns *{vector-effect:non-scaling-stroke}
+    .draw{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.65,0,.25,1) var(--delay,0s) both}
+    .fade{animation:fade var(--dur,1s) ease-out var(--delay,0s) both}
+    .rise{opacity:0;animation:rise 9.0s cubic-bezier(.45,0,.3,1) 2.0s infinite}
+    .spike{stroke-dasharray:.16 1.3;stroke-dashoffset:.16;opacity:0;animation:spike 9.0s linear infinite}
+    .fire{opacity:0;animation:fire 9.0s linear infinite}
+    .tick{animation:tick 3s steps(1,end) 2.0s infinite}
+    @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+    @keyframes rise{0%{transform:translateY(0);opacity:0}3%{opacity:1}17%{transform:translateY(-92px);opacity:1}20%{transform:translateY(-92px);opacity:0}100%{transform:translateY(-92px);opacity:0}}
+    @keyframes spike{0%{stroke-dashoffset:.16;opacity:1}6.11%{stroke-dashoffset:-1;opacity:1}6.21%{opacity:0}100%{stroke-dashoffset:-1;opacity:0}}
+    @keyframes fire{0%{opacity:0}1.5%{opacity:.95}14%{opacity:0}100%{opacity:0}}
+    @keyframes tick{0%{opacity:1}50%{opacity:.25}}
+    @media (prefers-reduced-motion:reduce){
+      .draw,.fade,.rise,.spike,.fire,.tick{animation:none}
+      .draw{stroke-dashoffset:0}
+      .fade{opacity:1}
+      .rise,.spike,.fire{opacity:0}
+    }
+  </style>
+  <defs>
+    <clipPath id="gs-clip" clipPathUnits="userSpaceOnUse"><rect x="-10" y="-1.2" width="700" height="61.2"/></clipPath>
+    <g id="gs-word" fill="none" stroke="#1b1b19" stroke-width="5" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#gs-clip)">
+      <path d="M51.07 12.32A27.5 27.5 0 1 0 57.5 30H32"/>
+      <path transform="translate(76 0)" d="M2.5 60V2.5H26A14.75 14.75 0 0 1 26 32H2.5M22 32L42 60"/>
+      <path transform="translate(128 0)" d="M2 62L24 6L46 62M10.6 40H37.4"/>
+      <path transform="translate(186 0)" d="M2.5 60V2.5H24A15.25 15.25 0 0 1 24 33H2.5"/>
+      <path transform="translate(238 0)" d="M2.5 0V60M42.5 0V60M2.5 30H42.5"/>
+      <path transform="translate(322 0)" d="M26.75 10.72A12.5 12.5 0 1 0 8.09 25.42L21.91 34.58A12.5 12.5 0 1 1 3.25 49.28"/>
+      <circle transform="translate(365 0)" cx="30" cy="30" r="27.5"/>
+      <path transform="translate(437 0)" d="M51.07 12.32A27.5 27.5 0 1 0 51.07 47.68"/>
+      <path transform="translate(505 0)" d="M2.5 0V60"/>
+      <path transform="translate(524 0)" d="M40 2.5H2.5V57.5H40M2.5 30H36"/>
+      <path transform="translate(576 0)" d="M0 2.5H44M22 2.5V60"/>
+      <path transform="translate(624 0)" d="M-1 -6L22 31L45 -6M22 31V60"/>
+    </g>
+  </defs>
+  <rect width="960" height="256" fill="#f1f0ec"/>
+  <path d="M.5 .5H959.5V255.5H.5Z" stroke="#d6d4cd"/>
+  <path d="M8 18V8H18M942 8H952V18M8 238V248H18M942 248H952V238" stroke="#1b1b19" stroke-width=".8"/>
+  <path d="M32 40.5H928M32 215.5H928" stroke="#bcbbb4" stroke-width=".6"/>
+  <text class="ci" x="32" y="27">GS-000</text>
+  <text class="c" x="90" y="27">NANOTECH · UNCONVENTIONAL COMPUTING · COMPLEX SYSTEMS · SELF-ASSEMBLY · SELF-ORGANIZATION · EMERGENCE</text>
+  <text class="c" x="928" y="27" text-anchor="end">SHEET 01 / 01</text>
+  <text x="32" y="237"><tspan class="m" font-size="12.5">Strange systems for strange times.</tspan><tspan class="mg" font-size="11.5" dx="7">~ jerlendds</tspan></text>
+  <text x="928" y="237" text-anchor="end"><tspan class="ci" font-size="8">STRANGE SYSTEMS DEPARTMENT</tspan><tspan class="mg" font-size="11" dx="7">•</tspan><tspan class="m" font-size="12.5" dx="7">Do </tspan><tspan class="m" font-size="12.5" font-style="normal" letter-spacing=".06em">NOT</tspan><tspan class="m" font-size="12.5"> let the network escape.</tspan></text>
+  <g class="fade" style="--delay:.1s;--dur:1.2s">
+    <path d="M36 56H416.5" stroke="#8b8a84" stroke-width="1" stroke-dasharray=".01 4.5" stroke-linecap="round"/>
+    <path d="M36 86H416.5" stroke="#8b8a84" stroke-width="1" stroke-dasharray=".01 4.5" stroke-linecap="round"/>
+  </g>
+  <path class="draw" pathLength="1" d="M36 71H416.5" stroke="#a7a69f" stroke-width=".8"/>
+  <path class="draw" pathLength="1" style="--delay:.1s" d="M52.12 46V92" stroke="#a7a69f" stroke-width=".8"/>
+  <circle class="fade" style="--delay:.3s" cx="52.12" cy="71" r="11" stroke="#8b8a84" stroke-width=".6" stroke-dasharray="2 1.8"/>
+  <g class="fade" style="--delay:.4s;--dur:1.4s" transform="translate(40 56) scale(0.5)">
+    <g transform="translate(-5.75 -12)"><g stroke="#1b1b19" stroke-width="4"><path d="M26.03 20.36A22 22 0 0 0 24.53 63.31"/><path d="M33.97 63.64A22 22 0 0 0 52 42H30"/><path d="M44 9C40 2.5 32 4 31 14L29 70C28 80 20 81.5 16 75"/></g><g fill="#1b1b19"><circle cx="44" cy="9" r="4.4"/><circle cx="16" cy="75" r="4.4"/><circle cx="30" cy="42" r="5.2"/></g></g>
+    <use href="#gs-word" xlink:href="#gs-word" transform="translate(72 0)"/>
+  </g>
+  <g class="fade" style="--delay:.7s;--dur:1.4s">
+    <text class="c" x="40" y="103" font-size="7.5">AN INDEPENDENT RESEARCH INITIATIVE</text>
+    <text class="m" x="40" y="131" font-size="16.5">Novelty, nanotech, and nonsense:</text>
+    <text class="m" x="40" y="151" font-size="16.5">the three stages of speculative engineering.</text>
+    <text class="mg" x="40" y="171" font-size="12">Source for the website — working notes, kept in public.</text>
+    <text x="40" y="199"><tspan class="ci" font-size="7.5">01</tspan><tspan class="c" font-size="7.5" dx="6">NOTES</tspan></text>
+    <text x="128.0" y="199"><tspan class="ci" font-size="7.5">02</tspan><tspan class="c" font-size="7.5" dx="6">LINKS</tspan></text>
+    <text x="216.0" y="199"><tspan class="ci" font-size="7.5">03</tspan><tspan class="c" font-size="7.5" dx="6">FORUM</tspan></text>
+    <text x="304.0" y="199"><tspan class="ci" font-size="7.5">04</tspan><tspan class="c" font-size="7.5" dx="6">GRAPH VIEW</tspan></text>
+  </g>
+  <path d="M458.5 52V204M780.5 52V204" stroke="#d6d4cd" stroke-width=".6"/>
+  <g class="fade" style="--delay:.9s;--dur:1.6s">
+    <text class="c" x="476" y="62" font-size="7.5">FIG. 1</text>
+    <text class="mg" x="476" y="76" font-size="10.5">the site, exploded</text>
+    <path d="M596 152V60M637.57 176V84M596 200V108M554.43 176V84" stroke="#8b8a84" stroke-width=".55" stroke-dasharray="2 2"/>
+    <polygon points="596,152 637.57,176 596,200 554.43,176" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <path d="M637.57 176v3.5L596 203.5L554.43 179.5v-3.5M596 200v3.5" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <path d="M635.68 177.79v2.1M594.11 199.61v2.1M633.79 178.88v2.1M592.22 198.52v2.1M631.9 179.97v2.1M590.33 197.43v2.1M630.01 181.06v2.1M588.44 196.34v2.1M628.12 182.15v2.1M586.55 195.25v2.1M626.23 183.25v2.1M584.66 194.15v2.1M624.34 184.34v2.1M582.77 193.06v2.1M622.45 185.43v2.1M580.88 191.97v2.1M620.56 186.52v2.1M578.99 190.88v2.1M618.67 187.61v2.1M577.1 189.79v2.1M616.78 188.7v2.1M575.22 188.7v2.1M614.9 189.79v2.1M573.33 187.61v2.1M613.01 190.88v2.1M571.44 186.52v2.1M611.12 191.97v2.1M569.55 185.43v2.1M609.23 193.06v2.1M567.66 184.34v2.1M607.34 194.15v2.1M565.77 183.25v2.1M605.45 195.25v2.1M563.88 182.15v2.1M603.56 196.34v2.1M561.99 181.06v2.1M601.67 197.43v2.1M560.1 179.97v2.1M599.78 198.52v2.1M558.21 178.88v2.1M597.89 199.61v2.1M556.32 177.79v2.1" stroke="#8b8a84" stroke-width=".35"/>
+    <g class="ns" transform="matrix(0.8660 .5 -0.8660 .5 596 176)">
+    <rect x="-21" y="-19" width="17" height="20" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <path d="M-18.5 -15.5h7" stroke="#1b1b19" stroke-width="1.1"/>
+    <path d="M-18.5 -12.5h12M-18.5 -10.3h10M-18.5 -8.1h12M-18.5 -5.9h8M-18.5 -3.7h11M-18.5 -1.5h6" stroke="#8b8a84" stroke-width=".4"/>
+    <rect x="-14" y="-12" width="17" height="20" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <path d="M-11.5 -8.5h7" stroke="#1b1b19" stroke-width="1.1"/>
+    <path d="M-11.5 -5.5h12M-11.5 -3.3h10M-11.5 -1.1h12M-11.5 1.1h8M-11.5 3.3h11M-11.5 5.5h6" stroke="#8b8a84" stroke-width=".4"/>
+    <rect x="-7" y="-5" width="17" height="20" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <path d="M-4.5 -1.5h7" stroke="#1b1b19" stroke-width="1.1"/>
+    <path d="M-4.5 1.5h12M-4.5 3.7h10M-4.5 5.9h12M-4.5 8.1h8M-4.5 10.3h11M-4.5 12.5h6" stroke="#8b8a84" stroke-width=".4"/>
+    </g>
+    <polygon points="596,106 637.57,130 596,154 554.43,130" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <path d="M637.57 130v3.5L596 157.5L554.43 133.5v-3.5M596 154v3.5" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <path d="M635.68 131.79v2.1M594.11 153.61v2.1M633.79 132.88v2.1M592.22 152.52v2.1M631.9 133.97v2.1M590.33 151.43v2.1M630.01 135.06v2.1M588.44 150.34v2.1M628.12 136.15v2.1M586.55 149.25v2.1M626.23 137.25v2.1M584.66 148.15v2.1M624.34 138.34v2.1M582.77 147.06v2.1M622.45 139.43v2.1M580.88 145.97v2.1M620.56 140.52v2.1M578.99 144.88v2.1M618.67 141.61v2.1M577.1 143.79v2.1M616.78 142.7v2.1M575.22 142.7v2.1M614.9 143.79v2.1M573.33 141.61v2.1M613.01 144.88v2.1M571.44 140.52v2.1M611.12 145.97v2.1M569.55 139.43v2.1M609.23 147.06v2.1M567.66 138.34v2.1M607.34 148.15v2.1M565.77 137.25v2.1M605.45 149.25v2.1M563.88 136.15v2.1M603.56 150.34v2.1M561.99 135.06v2.1M601.67 151.43v2.1M560.1 133.97v2.1M599.78 152.52v2.1M558.21 132.88v2.1M597.89 153.61v2.1M556.32 131.79v2.1" stroke="#8b8a84" stroke-width=".35"/>
+    <g class="ns" transform="matrix(0.8660 .5 -0.8660 .5 596 130)">
+    <rect x="-20" y="-20" width="40" height="40" stroke="#1b1b19" stroke-width="0.75"/>
+    <path d="M-20 -14h40M-10 -14V20M11 -14V20" stroke="#1b1b19" stroke-width="0.5"/>
+    <path d="M-6.5 -14V20M-3 -14V20M0.5 -14V20M4 -14V20M7.5 -14V20" stroke="#bcbbb4" stroke-width=".4" stroke-dasharray="1 1.2"/>
+    <path d="M-7.5 -10h14M-7.5 -6h16M-7.5 -3h12M-7.5 0h15M-7.5 10h16M-7.5 13h11" stroke="#8b8a84" stroke-width=".4"/>
+    <rect x="-7.5" y="3" width="16" height="4.5" stroke="#1b1b19" stroke-width="0.5"/>
+    <path d="M-18 -10h6M-18 -7h5M-18 -4h6M-18 -1h4" stroke="#8b8a84" stroke-width=".4"/>
+    <circle cx="15.5" cy="-6" r="3" stroke="#1b1b19" stroke-width="0.5"/>
+    </g>
+    <polygon points="596,60 637.57,84 596,108 554.43,84" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <path d="M637.57 84v3.5L596 111.5L554.43 87.5v-3.5M596 108v3.5" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <path d="M635.68 85.79v2.1M594.11 107.61v2.1M633.79 86.88v2.1M592.22 106.52v2.1M631.9 87.97v2.1M590.33 105.43v2.1M630.01 89.06v2.1M588.44 104.34v2.1M628.12 90.15v2.1M586.55 103.25v2.1M626.23 91.25v2.1M584.66 102.15v2.1M624.34 92.34v2.1M582.77 101.06v2.1M622.45 93.43v2.1M580.88 99.97v2.1M620.56 94.52v2.1M578.99 98.88v2.1M618.67 95.61v2.1M577.1 97.79v2.1M616.78 96.7v2.1M575.22 96.7v2.1M614.9 97.79v2.1M573.33 95.61v2.1M613.01 98.88v2.1M571.44 94.52v2.1M611.12 99.97v2.1M569.55 93.43v2.1M609.23 101.06v2.1M567.66 92.34v2.1M607.34 102.15v2.1M565.77 91.25v2.1M605.45 103.25v2.1M563.88 90.15v2.1M603.56 104.34v2.1M561.99 89.06v2.1M601.67 105.43v2.1M560.1 87.97v2.1M599.78 106.52v2.1M558.21 86.88v2.1M597.89 107.61v2.1M556.32 85.79v2.1" stroke="#8b8a84" stroke-width=".35"/>
+    <g class="ns" transform="matrix(0.8660 .5 -0.8660 .5 596 84)">
+    <path d="M0 0L9.36 6.34" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M0 0L-4.13 11.1" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M-15.73 8.1L-4.13 11.1" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M-15.73 8.1L-10.11 17.35" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M6.08 17.61L9.36 6.34" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M6.08 17.61L14.62 17.56" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M-9.16 -9.77L-8.77 -18.88" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M-9.16 -9.77L-17.34 -14.27" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M9.36 6.34L14.62 17.56" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M9.36 6.34L19.32 3.44" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M-4.13 11.1L-10.11 17.35" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M16.06 -5.68L5.27 -14.01" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M16.06 -5.68L19.32 3.44" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M5.27 -14.01L-8.77 -18.88" stroke="#8b8a84" stroke-width="0.5"/>
+    <path d="M-8.77 -18.88L-17.34 -14.27" stroke="#8b8a84" stroke-width="0.5"/>
+    <path class="spike" pathLength="1" style="animation-delay:3.60s" d="M0 0L9.36 6.34" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:3.60s" d="M0 0L-4.13 11.1" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:4.15s" d="M9.36 6.34L6.08 17.61" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:4.15s" d="M9.36 6.34L14.62 17.56" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:4.15s" d="M9.36 6.34L19.32 3.44" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:4.15s" d="M-4.13 11.1L-15.73 8.1" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:4.15s" d="M-4.13 11.1L-10.11 17.35" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:4.70s" d="M19.32 3.44L16.06 -5.68" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:5.25s" d="M16.06 -5.68L5.27 -14.01" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:5.80s" d="M5.27 -14.01L-8.77 -18.88" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:6.35s" d="M-8.77 -18.88L-9.16 -9.77" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <path class="spike" pathLength="1" style="animation-delay:6.35s" d="M-8.77 -18.88L-17.34 -14.27" stroke="#1b1b19" stroke-width="1.7000000000000002" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2.6" fill="#1b1b19"/>
+    <circle cx="-15.73" cy="8.1" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:4.70s" cx="-15.73" cy="8.1" r="1.9" fill="#1b1b19"/>
+    <circle cx="6.08" cy="17.61" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:4.70s" cx="6.08" cy="17.61" r="1.9" fill="#1b1b19"/>
+    <circle cx="-9.16" cy="-9.77" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:6.90s" cx="-9.16" cy="-9.77" r="1.9" fill="#1b1b19"/>
+    <circle cx="9.36" cy="6.34" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:4.15s" cx="9.36" cy="6.34" r="1.9" fill="#1b1b19"/>
+    <circle cx="-4.13" cy="11.1" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:4.15s" cx="-4.13" cy="11.1" r="1.9" fill="#1b1b19"/>
+    <circle cx="16.06" cy="-5.68" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:5.25s" cx="16.06" cy="-5.68" r="1.9" fill="#1b1b19"/>
+    <circle cx="5.27" cy="-14.01" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:5.80s" cx="5.27" cy="-14.01" r="1.9" fill="#1b1b19"/>
+    <circle cx="-8.77" cy="-18.88" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:6.35s" cx="-8.77" cy="-18.88" r="1.9" fill="#1b1b19"/>
+    <circle cx="14.62" cy="17.56" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:4.70s" cx="14.62" cy="17.56" r="1.9" fill="#1b1b19"/>
+    <circle cx="-17.34" cy="-14.27" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:6.90s" cx="-17.34" cy="-14.27" r="1.9" fill="#1b1b19"/>
+    <circle cx="19.32" cy="3.44" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:4.70s" cx="19.32" cy="3.44" r="1.9" fill="#1b1b19"/>
+    <circle cx="-10.11" cy="17.35" r="1.7" fill="#f1f0ec" stroke="#1b1b19" stroke-width="0.75"/>
+    <circle class="fire" style="animation-delay:4.70s" cx="-10.11" cy="17.35" r="1.9" fill="#1b1b19"/>
+    </g>
+    <path d="M641.57 176H678" stroke="#8b8a84" stroke-width=".8" stroke-dasharray=".01 2.6" stroke-linecap="round"/>
+    <circle cx="639.57" cy="176" r="1" fill="#1b1b19"/>
+    <text class="ci" x="684" y="175" font-size="7.5">CONTENT</text>
+    <text class="mg" x="684" y="187" font-size="10.5">markdown notes</text>
+    <path d="M641.57 130H678" stroke="#8b8a84" stroke-width=".8" stroke-dasharray=".01 2.6" stroke-linecap="round"/>
+    <circle cx="639.57" cy="130" r="1" fill="#1b1b19"/>
+    <text class="ci" x="684" y="129" font-size="7.5">QUARTZ 5</text>
+    <text class="mg" x="684" y="141" font-size="10.5">pagecraft layout</text>
+    <path d="M641.57 84H678" stroke="#8b8a84" stroke-width=".8" stroke-dasharray=".01 2.6" stroke-linecap="round"/>
+    <circle cx="639.57" cy="84" r="1" fill="#1b1b19"/>
+    <text class="ci" x="684" y="83" font-size="7.5">GRAPH</text>
+    <text class="mg" x="684" y="95" font-size="10.5">backlinks</text>
+  </g>
+  <circle class="rise" cx="596" cy="200" r="2" fill="#1b1b19"/>
+  <g class="fade" style="--delay:1.1s;--dur:1.4s">
+    <text class="c" x="796" y="62" font-size="7">PROJECT</text>
+    <text class="m" x="796" y="81" font-size="14">graphsociety.org</text>
+    <path d="M796 90.5H928" stroke="#d6d4cd" stroke-width=".6"/>
+    <text class="c" x="796" y="105" font-size="7">ENGINE</text>
+    <text class="m" x="852" y="105.5" font-size="11.5">Quartz 5</text>
+    <path d="M796 112.6H928" stroke="#d6d4cd" stroke-width=".6"/>
+    <text class="c" x="796" y="127.6" font-size="7">PLUGIN</text>
+    <text class="m" x="852" y="128.1" font-size="11.5">pagecraft</text>
+    <path d="M796 135.2H928" stroke="#d6d4cd" stroke-width=".6"/>
+    <text class="c" x="796" y="150.2" font-size="7">LICENSE</text>
+    <text class="m" x="852" y="150.7" font-size="11.5">MIT</text>
+    <path d="M796 157.8H928" stroke="#d6d4cd" stroke-width=".6"/>
+    <text class="c" x="796" y="172.79999999999998" font-size="7">REV.</text>
+    <text class="m" x="852" y="173.29999999999998" font-size="11.5">2026.12</text>
+    <path d="M796 180.4H928" stroke="#d6d4cd" stroke-width=".6"/>
+    <text class="c" x="796" y="195.39999999999998" font-size="7">STATUS</text>
+    <circle class="tick" cx="854.5" cy="191.89999999999998" r="2.3" fill="#1b1b19"/>
+    <text class="m" x="861" y="195.89999999999998" font-size="11.5">live</text>
+    <path d="M796 203H928" stroke="#d6d4cd" stroke-width=".6"/>
+    <path d="M844.5 90V203" stroke="#d6d4cd" stroke-width=".6"/>
+  </g>
+</svg>
