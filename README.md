@@ -30,7 +30,7 @@ npx quartz build --serve
 ```
 
 
-The [design system is here](./DESIGN.md). Read the design guidelines before starting on changes that alter the Quartz 5 websites appearancei.
+The [design system is here](./DESIGN.md). Read these guidelines before starting on work that would alter our websites appearance.
 
 For testing the <http://localhost:8080/chat/> page you can clone [`apron-server-go`](https://github.com/apron-chat/apron-server-go) from <https://apron.chat/> and run via:
 
