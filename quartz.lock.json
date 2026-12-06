@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "plugins": {
+    "quartz-chat-bubbles": {
+      "source": "https://github.com/jerlendds/quartz-chat-bubbles",
+      "resolved": "https://github.com/jerlendds/quartz-chat-bubbles",
+      "commit": "c91cffe7874f60df4ef1ef3c719169be34025285",
+      "installedAt": "2026-08-27T08:41:40.666Z"
+    },
+    "quartz-md-graphs": {
+      "source": "github:jerlendds/quartz-md-graphs",
+      "resolved": "https://github.com/jerlendds/quartz-md-graphs.git",
+      "commit": "6bda0ec0d3c933c2d8659863b5765702e8c125ea",
+      "installedAt": "2026-08-30T23:05:16.470Z"
+    },
+    "pagecraft": {
+      "source": "./pagecraft",
+      "resolved": "/home/jerlendds/Projects/graphsociety.org/pagecraft",
+      "commit": "local",
+      "installedAt": "2026-08-31T21:26:19.985Z"
+    },
+    "quartz-peek-quote": {
+      "source": "https://github.com/jerlendds/quartz-peek-quote",
+      "resolved": "https://github.com/jerlendds/quartz-peek-quote",
+      "commit": "851c87769d5b04c6b8dcfead4f11378522cf4ddc",
+      "installedAt": "2026-08-27T08:41:53.202Z"
+    }
+  }
+}
