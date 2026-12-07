@@ -48,7 +48,7 @@ cleanup() {
     fi
     if (( rc == 0 )); then
         if ((BUILD_ONLY)); then
-            printf '%s✓ Built public/ locally (%ss)%s\n' "$GREEN" "$((SECONDS-START))" "$RESET"
+            printf '%s✓ Built public-deploy/ locally (%ss)%s\n' "$GREEN" "$((SECONDS-START))" "$RESET"
         else
             printf '%s✓ Deployed %s → https://%s (%ss)%s\n' "$GREEN" "$HASH" "$DOMAIN" "$((SECONDS-START))" "$RESET"
         fi
@@ -178,8 +178,14 @@ fi
     fail 'Graphcraft bundle missing. Initialize the pinned submodule or restore its tracked dist files.'
 stage 3
 info 'Using the Graphcraft bundle from the checkout'
-run_task 'Generating Quartz site' "$LOG_DIR/quartz.log" npm run quartz -- build --concurrency 8
-[[ -d public ]] || fail 'Build output missing: public/'
+# Its own output folder: `npm start` serves public/ and rewrites it with the dev server's
+# live-reload script, which must never reach production.
+OUT=public-deploy
+rm -rf -- "$OUT"
+run_task 'Generating Quartz site' "$LOG_DIR/quartz.log" npm run quartz -- build --concurrency 8 --output "$OUT"
+[[ -d $OUT ]] || fail "Build output missing: $OUT/"
+! grep -rqsF --include='*.js' 'document.location.reload(' "$OUT" ||
+    fail "Build output contains the dev server's live-reload script"
 ok 'Build pipeline complete'
 if ((BUILD_ONLY)); then exit 0; fi
 
@@ -200,7 +206,7 @@ fi
 if ((TTY)); then printf '\e[?1049h\e[2J\e[H\e[?7l\e[?25l'; ALT=1; fi
 stage 4
 ok 'SSH authentication verified'
-field SOURCE './public/'; field DESTINATION "$GARDEN_PATH"; field HOST "$GARDEN_HOST"; warn 'Production deployment'
+field SOURCE "./$OUT/"; field DESTINATION "$GARDEN_PATH"; field HOST "$GARDEN_HOST"; warn 'Production deployment'
 for i in 3 2 1; do
     if ((TTY)); then LINES+=("Deploying in ${i}s..."); COLORS+=("$ORANGE"); render; sleep 1; unset 'LINES[-1]' 'COLORS[-1]'; fi
 done
@@ -209,7 +215,7 @@ cat > "$LOG_DIR/ssh" <<'WRAPPER'
 exec ssh -S "$SOCKET" -o BatchMode=yes -i "$GARDEN_SSH_KEY" "$@"
 WRAPPER
 chmod 700 "$LOG_DIR/ssh"
-run_task 'Synchronizing remote filesystem' "$LOG_DIR/rsync.log" rsync -ah --outbuf=L --info=progress2,stats1 -e "$LOG_DIR/ssh" ./public/ "$GARDEN_USER@$GARDEN_HOST:$GARDEN_PATH"
+run_task 'Synchronizing remote filesystem' "$LOG_DIR/rsync.log" rsync -ah --outbuf=L --info=progress2,stats1 -e "$LOG_DIR/ssh" "./$OUT/" "$GARDEN_USER@$GARDEN_HOST:$GARDEN_PATH"
 stage 5
 ok 'DEPLOYMENT SUCCESSFUL'; field COMMIT "$HASH"; field DURATION "$((SECONDS-START))s"; info "https://$DOMAIN"
 if ((TTY)); then
