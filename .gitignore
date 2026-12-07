@@ -14,5 +14,6 @@ quartz/cli/tui/dist/
 scripts/
 apron-server-go/
 # secrets
+quartz/static/papers/
 .env
 quartz/static/art/graphsociety*
