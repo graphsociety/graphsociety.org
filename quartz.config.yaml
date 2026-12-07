@@ -285,7 +285,6 @@ plugins:
       recentLimit: 6
       showEditorial: true
       enableInteraction: true
-      showIntro: false
   - source: github:jerlendds/quartz-md-graphs
     enabled: true
     options:
