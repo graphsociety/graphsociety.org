@@ -3,4 +3,4 @@
 	url = git@github.com:graphsociety/content.git
 [submodule "graphcraft"]
 	path = graphcraft
-	url = git@graphsociety:graphsociety/quartz-graphcraft.git
+	url = git@github.com:graphsociety/quartz-graphcraft.git
