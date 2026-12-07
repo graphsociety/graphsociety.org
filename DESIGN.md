@@ -50,6 +50,7 @@ The aesthetic should be intellectually unfamiliar without becoming visually inac
 - Color may encode experimental conditions, physical quantities, system states, or meaningful distinctions.
 - Avoid using color solely to manufacture visual interest.
 - Maintain accessible foreground and background contrast.
+- Borders take one of three steps on the warm ramp, by how much attention they should draw: `--gsn-line-faint` parts things inside one panel, `--gsn-line` draws the frame's seams, `--gsn-line-strong` edges floating cards and table heads. Borders are grooves a step below the surfaces they part (in the dark theme the rail's near black, #0a0908). Marks that must stay visible (underlines, the contents rail, graph edges, rings, scrollbars) take `--gsn-rule` instead. Full ink is for hover and focus; orange marks where the reader is (current page, section in view).
 
 ## Imagery and diagrams
 
