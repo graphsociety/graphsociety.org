@@ -32,13 +32,13 @@ npx quartz build --serve
 
 The [design system is here](./DESIGN.md). Read these guidelines before starting on work that would alter our websites appearance.
 
-For testing the <http://localhost:8080/chat/> page you can clone [`apron-server-go`](https://github.com/apron-chat/apron-server-go) from <https://apron.chat/> and run via:
+For testing the <http://localhost:6565/chat/> page you can clone [`apron-server-go`](https://github.com/apron-chat/apron-server-go) from <https://apron.chat/> and run via:
 
 ```bash
 # git clone https://github.com/apron-chat/apron-server-go.git
 # cd apron-server-go/
 go run ./cmd/aprond --email.enable --email.sender log --addr 0.0.0.0:8787 --allow-any-origin
-# afterwards click the top left of the sidebar on the http://localhost:8080/chat page,
+# afterwards click the top left of the sidebar on the http://localhost:6565/chat page,
 # update your apron WS URL to point to this apron server
 ```
 
@@ -51,3 +51,6 @@ go run ./cmd/aprond --email.enable --email.sender log --addr 0.0.0.0:8787 --allo
 Production deploys require a clean checkout with both the `graphcraft/` and `content/` submodules cloned.
 When changing the Quartz 5 `graphcraft/` plugin ensure you commit the updated bundle in the submodule and then update the parent repository's submodule pin *before deploying*.
 
+---
+ 
+<p align="center"><sub>STRANGE SYSTEMS DEPARTMENT • <i>Do NOT let the network escape.</i></sub></p>
