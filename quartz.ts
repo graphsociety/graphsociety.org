@@ -5,8 +5,6 @@ import { componentRegistry } from "./quartz/components/registry"
 import { QuartzComponent } from "./quartz/components/types"
 import { write } from "./quartz/plugins/emitters/helpers"
 import type { FullSlug } from "./quartz/util/path"
-// Registers the client scripts for the `graphsociety` page frame.
-import "./quartz/components/GraphSocietyShell"
 
 const articleDates = ArticleDates()
 

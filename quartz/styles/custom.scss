@@ -1,0 +1,46 @@
+// The `graphsociety` frame's styles ship with it, from pagecraft (src/components/styles).
+@use "./notfound.scss";
+
+// Site-wide base, unlayered. Colours come from the Quartz theme tokens (quartz.config.yaml),
+// which carry the Graph Society palette: paper/ink in light mode, field/mote in dark.
+:root {
+  color-scheme: light;
+}
+:root[saved-theme="dark"] {
+  color-scheme: dark;
+}
+body {
+  background: var(--light);
+  color: var(--darkgray);
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 1px solid var(--dark);
+  outline-offset: 4px;
+}
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+// Shared viewport scrollbar: a graphite rule on paper.
+html {
+  scrollbar-color: var(--gray) var(--light);
+  &::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar-corner {
+    background: var(--light);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--lightgray);
+    border: 3px solid var(--light);
+    border-radius: 0;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--gray);
+  }
+}

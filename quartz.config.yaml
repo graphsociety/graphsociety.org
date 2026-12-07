@@ -22,7 +22,7 @@ configuration:
       body: DM Sans
       code: IBM Plex Mono
     colors:
-      # Kept in step with the palette in quartz/styles/graphsociety/_shell.scss and
+      # Kept in step with the palette in pagecraft/src/components/styles/graphsociety/_shell.scss and
       # pagecraft/src/components/styles/masthead.scss: warm neutrals at one hue, one signal orange.
       lightMode:
         light: "#dedbd4"
