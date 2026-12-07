@@ -601,21 +601,21 @@ export async function handleBuild(argv) {
       "**/*.ts",
       "quartz/cli/*.js",
       "quartz/static/**/*",
-      "**/quartz-pagecraft/dist/**/*.js",
+      "**/quartz-graphcraft/dist/**/*.js",
       "**/*.tsx",
       "**/*.scss",
       "package.json",
       "quartz.config.yaml",
       "quartz.config.default.yaml",
-      "!pagecraft/**",
+      "!graphcraft/**",
     ])
-    // npm start signals only after tsup has written the bundles. Watching Pagecraft's
+    // npm start signals only after tsup has written the bundles. Watching Graphcraft's
     // sources too would let Quartz load the plugin before tsup's rebuild finishes.
-    const pagecraftReady = process.env.GSN_PAGECRAFT_READY_FILE
-    if (pagecraftReady) {
-      paths.push(pagecraftReady)
+    const graphcraftReady = process.env.GSN_GRAPHCRAFT_READY_FILE
+    if (graphcraftReady) {
+      paths.push(graphcraftReady)
     } else {
-      paths.push("pagecraft/dist/index.js", "pagecraft/dist/components/index.js")
+      paths.push("graphcraft/dist/index.js", "graphcraft/dist/components/index.js")
     }
     let rebuildTimer
     const scheduleBuild = () => {
@@ -627,7 +627,7 @@ export async function handleBuild(argv) {
       .on("add", scheduleBuild)
       .on("change", scheduleBuild)
       .on("unlink", (file) => {
-        if (file !== pagecraftReady) scheduleBuild()
+        if (file !== graphcraftReady) scheduleBuild()
       })
 
     console.log(styleText("gray", "hint: exit with ctrl+c"))

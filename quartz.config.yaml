@@ -22,8 +22,8 @@ configuration:
       body: DM Sans
       code: IBM Plex Mono
     colors:
-      # Kept in step with the palette in pagecraft/src/components/styles/graphsociety/_shell.scss and
-      # pagecraft/src/components/styles/masthead.scss: warm neutrals at one hue, one signal orange.
+      # Kept in step with the palette in graphcraft/src/components/styles/graphsociety/_shell.scss and
+      # graphcraft/src/components/styles/masthead.scss: warm neutrals at one hue, one signal orange.
       lightMode:
         light: "#dedbd4"
         lightgray: "#c3bfb6"
@@ -279,7 +279,7 @@ plugins:
       enableTranscriptSyntax: true
       enableDirectiveSyntax: true
     order: 50
-  - source: ./pagecraft
+  - source: ./graphcraft
     enabled: true
     options:
       featuredLimit: 4

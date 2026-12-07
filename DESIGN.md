@@ -126,7 +126,7 @@ Examples of tonal direction:
 
 ## DO
 
-When updating the Quartz 5 website or the [quartz-pagecraft](./pagecraft/) plugin:
+When updating the Quartz 5 website or the [quartz-graphcraft](./graphcraft/) plugin:
 - Follow Quartz 5 development conventions.
 - Preserve institutional minimalism and a content-first information architecture.
 - Use appropriate diagram and visualization [skills](.agents/skills/).

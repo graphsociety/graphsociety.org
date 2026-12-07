@@ -1,7 +1,7 @@
 import { i18n } from "../../i18n"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 
-// The Graph Society glyph, as drawn by the landing page's masthead (quartz-pagecraft Glyph).
+// The Graph Society glyph, as drawn by the landing page's masthead (quartz-graphcraft Glyph).
 const Glyph = () => (
   <svg class="gs-404-glyph" viewBox="5 2.5 50 80" aria-hidden="true" focusable="false">
     <g fill="none" stroke="currentColor" stroke-width="3.1">

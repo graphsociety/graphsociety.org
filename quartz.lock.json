@@ -13,9 +13,9 @@
       "commit": "6bda0ec0d3c933c2d8659863b5765702e8c125ea",
       "installedAt": "2026-08-30T23:05:16.470Z"
     },
-    "pagecraft": {
-      "source": "./pagecraft",
-      "resolved": "/home/jerlendds/Projects/graphsociety.org/pagecraft",
+    "graphcraft": {
+      "source": "./graphcraft",
+      "resolved": "/home/jerlendds/Projects/graphsociety.org/graphcraft",
       "commit": "local",
       "installedAt": "2026-08-31T21:26:19.985Z"
     },

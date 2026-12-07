@@ -174,10 +174,10 @@ if ((!BUILD_ONLY)); then
     [[ ! -s $LOG_DIR/git.log ]] || fail 'Working tree is dirty. Commit changes before deploying.'
     ok 'Working tree is clean'
 fi
-[[ -s pagecraft/dist/index.js && -s pagecraft/dist/components/index.js ]] ||
-    fail 'Pagecraft bundle missing. Initialize the pinned submodule or restore its tracked dist files.'
+[[ -s graphcraft/dist/index.js && -s graphcraft/dist/components/index.js ]] ||
+    fail 'Graphcraft bundle missing. Initialize the pinned submodule or restore its tracked dist files.'
 stage 3
-info 'Using the Pagecraft bundle from the checkout'
+info 'Using the Graphcraft bundle from the checkout'
 run_task 'Generating Quartz site' "$LOG_DIR/quartz.log" npm run quartz -- build --concurrency 8
 [[ -d public ]] || fail 'Build output missing: public/'
 ok 'Build pipeline complete'
