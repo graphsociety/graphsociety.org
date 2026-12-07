@@ -227,7 +227,6 @@ plugins:
       links:
         GitHub: https://github.com/graphsociety
         RSS: https://graphsociety.org/feed.xml
-        Discord: https://discord.gg/R7ksj4FdTN
         Email: mailto:graphsociety@proton.me
     layout:
       position: footer
@@ -287,14 +286,6 @@ plugins:
       showEditorial: true
       enableInteraction: true
       showIntro: false
-  - source: https://github.com/jerlendds/quartz-peek-quote
-    enabled: true
-    options:
-      maxPeekAbove: 320
-      maxPeekBelow: 360
-      snapThreshold: 80
-      highlightColor: "#ff973f38"
-    order: 50
   - source: github:jerlendds/quartz-md-graphs
     enabled: true
     options:
