@@ -15,7 +15,8 @@ configuration:
     - LICENSE
     - README.md
   theme:
-    fontOrigin: googleFonts
+    # Self-hosted: @font-face rules in quartz/styles/fonts.scss, files in quartz/static/fonts.
+    fontOrigin: local
     cdnCaching: true
     typography:
       header: Cormorant Garamond
@@ -25,8 +26,8 @@ configuration:
       # Kept in step with the palette in graphcraft/src/components/styles/graphsociety/_shell.scss and
       # graphcraft/src/components/styles/masthead.scss: warm neutrals at one hue, one signal orange.
       lightMode:
-        light: "#dedbd4"
-        lightgray: "#c3bfb6"
+        light: "#f3f1ec"
+        lightgray: "#d0cec9"
         gray: "#5d5a55"
         darkgray: "#262421"
         dark: "#181714"
