@@ -1,5 +1,7 @@
 # Repository Guidelines
 
+Follow the [Uphill rules](.agents/uphill/rules.md), which `uphill rules --write` rewrites from each metric's description: @.agents/uphill/rules.md
+
 ## Project Structure
 
 This repository runs graphsociety.org on Quartz 5. Site settings and plugin configuration live in `quartz.config.yaml`; `quartz.lock.json` records plugin versions. In `quartz/`, look in `components/` for Preact UI, `plugins/` and `processors/` for build behavior, `styles/graphsociety/` for site styling, and `static/` for assets. The generated site goes to `public/`.

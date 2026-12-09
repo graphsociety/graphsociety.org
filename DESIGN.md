@@ -50,6 +50,9 @@ The aesthetic should be intellectually unfamiliar without becoming visually inac
 - Color may encode experimental conditions, physical quantities, system states, or meaningful distinctions.
 - Avoid using color solely to manufacture visual interest.
 - Maintain accessible foreground and background contrast.
+- Depth runs the same way in both themes: the page the reader reads sits a step lighter than the side panels and tab strip around it, so the eye settles on the text; raised things (cards, a terminal's title bar) are lighter still. Light paper is a warm off-white (`#f3f1ec`), not a grey.
+- Hover, quotes, cards, and code use the shade tokens (`--gsn-shade-*`): black in the dark theme, a thin wash of the warm ink on paper. Never mix pure black into a light-theme surface; it turns paper grey.
+- Program output (terminal ANSI colours) uses the semantic hues (`--gsn-ansi-*`), never a terminal's neon defaults.
 - Borders take one of three steps on the warm ramp, by how much attention they should draw: `--gsn-line-faint` parts things inside one panel, `--gsn-line` draws the frame's seams, `--gsn-line-strong` edges floating cards and table heads. Borders are grooves a step below the surfaces they part (in the dark theme the rail's near black, #0a0908). Marks that must stay visible (underlines, the contents rail, graph edges, rings, scrollbars) take `--gsn-rule` instead. Full ink is for hover and focus; orange marks where the reader is (current page, section in view).
 
 ## Imagery and diagrams

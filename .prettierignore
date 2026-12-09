@@ -2,3 +2,9 @@ public
 node_modules
 .quartz-cache
 quartz/components/scripts/hairline/
+# Third-party releases, kept byte for byte (the graph plugin checks d3 and pixi.js by SRI).
+quartz/static/vendor/
+.uphill
+# Uphill writes these in its own layout on each `uphill --update` and `uphill rules --write`
+.agents/uphill/uphill.baseline.yaml
+.agents/uphill/rules.md
