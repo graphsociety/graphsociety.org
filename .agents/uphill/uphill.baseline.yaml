@@ -1,0 +1,245 @@
+# Each measurement's `baseline`, the size, count, or check `uphill --update` accepted, and its
+# `target`. Edit a target here, and each run reports what changed since the baseline.
+
+build:
+  build-time: { target: 250ms }
+  build-memory: { target: 100MB }
+
+footprint:
+  html-size:
+    "*": { target: 7kB }
+    404.html: { baseline: 2259B }
+    about.html: { baseline: 9580B }
+    chat.html: { baseline: 8393B }
+    independent-scientist.html: { baseline: 11665B }
+    index.html: { baseline: 56739B }
+    now.html: { baseline: 9986B }
+    skill-tree.html: { baseline: 14470B }
+    tags/graphsociety.html: { baseline: 5806B }
+    tags/index.html: { baseline: 5863B }
+    tags/vision.html: { baseline: 5794B }
+    tags/work.html: { baseline: 5794B }
+  critical-size:
+    "*": { target: 14kB }
+    404.html: { baseline: 93788B }
+    about.html: { baseline: 101109B }
+    chat.html: { baseline: 99922B }
+    independent-scientist.html: { baseline: 103194B }
+    index.html: { baseline: 148268B }
+    now.html: { baseline: 101515B }
+    skill-tree.html: { baseline: 105999B }
+    tags/graphsociety.html: { baseline: 97335B }
+    tags/index.html: { baseline: 97392B }
+    tags/vision.html: { baseline: 97323B }
+    tags/work.html: { baseline: 97323B }
+  render-blocking:
+    "*": { target: 1 }
+    404.html: { baseline: 41 }
+    about.html: { baseline: 41 }
+    chat.html: { baseline: 41 }
+    independent-scientist.html: { baseline: 41 }
+    index.html: { baseline: 41 }
+    now.html: { baseline: 41 }
+    skill-tree.html: { baseline: 41 }
+    tags/graphsociety.html: { baseline: 41 }
+    tags/index.html: { baseline: 41 }
+    tags/vision.html: { baseline: 41 }
+    tags/work.html: { baseline: 41 }
+  deploy-size:
+    "(site root)": { baseline: 555036B }
+    static: { baseline: 988209B }
+    static/art: { baseline: 17922B }
+    static/changelog: { baseline: 5418B }
+    static/giscus: { baseline: 9264B }
+    static/highlightjs: { baseline: 22015B }
+    static/papers: { baseline: 325091760B }
+    static/plugins: { baseline: 750850B }
+    static/scripts: { baseline: 624239B }
+    tags: { baseline: 102648B }
+
+content:
+  links:
+    "*": { baseline: pass }
+    now.html: { baseline: fail }
+
+performance:
+  first-contentful-paint: { target: 900ms }
+  largest-contentful-paint: { target: 1s }
+  speed-index: { target: 1.2s }
+  total-blocking-time: { target: 50ms }
+  cumulative-layout-shift:
+    "*": { target: 0.01 }
+    404.html: { baseline: 0 }
+    about.html: { baseline: 0.0211 }
+    chat.html: { baseline: 0 }
+    independent-scientist.html: { baseline: 0 }
+    index.html: { baseline: 0 }
+    now.html: { baseline: 0.002 }
+    skill-tree.html: { baseline: 0 }
+    tags/graphsociety.html: { baseline: 0.0006 }
+    tags/index.html: { baseline: 0 }
+    tags/vision.html: { baseline: 0.0005 }
+    tags/work.html: { baseline: 0.0004 }
+  main-thread-time: { target: 500ms }
+  dom-size:
+    "*": { target: 300 }
+    404.html: { baseline: 63 }
+    about.html: { baseline: 500 }
+    chat.html: { baseline: 454 }
+    independent-scientist.html: { baseline: 482 }
+    index.html: { baseline: 1614 }
+    now.html: { baseline: 555 }
+    skill-tree.html: { baseline: 909 }
+    tags/graphsociety.html: { baseline: 401 }
+    tags/index.html: { baseline: 452 }
+    tags/vision.html: { baseline: 409 }
+    tags/work.html: { baseline: 419 }
+  requests:
+    "*": { target: 10 }
+    404.html: { baseline: 90 }
+    about.html: { baseline: 95 }
+    chat.html: { baseline: 91 }
+    independent-scientist.html: { baseline: 92 }
+    index.html: { baseline: 92 }
+    now.html: { baseline: 96 }
+    skill-tree.html: { baseline: 92 }
+    tags/graphsociety.html: { baseline: 96 }
+    tags/index.html: { baseline: 96 }
+    tags/vision.html: { baseline: 94 }
+    tags/work.html: { baseline: 94 }
+  page-weight:
+    "*": { target: 150kB }
+    404.html: { baseline: 559590B }
+    about.html: { baseline: 657497B }
+    chat.html: { baseline: 547991B }
+    independent-scientist.html: { baseline: 608485B }
+    index.html: { baseline: 576575B }
+    now.html: { baseline: 672278B }
+    skill-tree.html: { baseline: 589020B }
+    tags/graphsociety.html: { baseline: 633287B }
+    tags/index.html: { baseline: 582384B }
+    tags/vision.html: { baseline: 617993B }
+    tags/work.html: { baseline: 617914B }
+  script-size:
+    "*": { target: 30kB }
+    404.html: { baseline: 273724B }
+    about.html: { baseline: 273626B }
+    chat.html: { baseline: 273639B }
+    independent-scientist.html: { baseline: 273721B }
+    index.html: { baseline: 273624B }
+    now.html: { baseline: 273629B }
+    skill-tree.html: { baseline: 273715B }
+    tags/graphsociety.html: { baseline: 273632B }
+    tags/index.html: { baseline: 273627B }
+    tags/vision.html: { baseline: 273718B }
+    tags/work.html: { baseline: 273633B }
+  third-party:
+    "*": { baseline: fail }
+  js-heap: { target: 1.5MB }
+
+accessibility:
+  accessibility:
+    "*": { baseline: pass }
+    "404.html aria-prohibited-attr": { baseline: fail }
+    "404.html color-contrast": { baseline: fail }
+    "about.html color-contrast": { baseline: fail }
+    "about.html landmark-one-main": { baseline: fail }
+    "about.html target-size": { baseline: fail }
+    "chat.html landmark-one-main": { baseline: fail }
+    "independent-scientist.html color-contrast": { baseline: fail }
+    "independent-scientist.html heading-order": { baseline: fail }
+    "independent-scientist.html landmark-one-main": { baseline: fail }
+    "index.html aria-prohibited-attr": { baseline: fail }
+    "index.html color-contrast": { baseline: fail }
+    "now.html color-contrast": { baseline: fail }
+    "now.html label": { baseline: fail }
+    "now.html landmark-one-main": { baseline: fail }
+    "now.html target-size": { baseline: fail }
+    "skill-tree.html color-contrast": { baseline: fail }
+    "skill-tree.html target-size": { baseline: fail }
+    "tags/graphsociety.html color-contrast": { baseline: fail }
+    "tags/graphsociety.html landmark-one-main": { baseline: fail }
+    "tags/index.html color-contrast": { baseline: fail }
+    "tags/index.html landmark-one-main": { baseline: fail }
+    "tags/vision.html color-contrast": { baseline: fail }
+    "tags/vision.html landmark-one-main": { baseline: fail }
+    "tags/work.html color-contrast": { baseline: fail }
+    "tags/work.html landmark-one-main": { baseline: fail }
+
+best-practices:
+  best-practices:
+    "*": { baseline: pass }
+    "chat.html errors-in-console": { baseline: fail }
+
+seo:
+  seo:
+    "*": { baseline: pass }
+
+correctness:
+  types:
+    "*": { baseline: pass }
+  lint:
+    "*": { baseline: pass }
+    graphcraft/src/components/LandingBody.tsx: { baseline: fail }
+    graphcraft/src/components/scripts/changelog-stats.inline.ts: { baseline: fail }
+    graphcraft/src/components/scripts/changelog.inline.ts: { baseline: fail }
+    graphcraft/src/components/scripts/graphsociety.inline.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms-emoji.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms-forum.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms-inquiry-drag.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms-previews.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms-server.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms-settings.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms-signin.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms-store.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms-terminal.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-explorer.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-graph.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-local-graph.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-search.ts: { baseline: fail }
+    graphcraft/src/components/scripts/hairline/index.js: { baseline: fail }
+    graphcraft/src/components/scripts/hairline/kernel.js: { baseline: fail }
+    graphcraft/src/components/scripts/notes.inline.ts: { baseline: fail }
+    graphcraft/test/git-stats.test.ts: { baseline: fail }
+    graphcraft/test/gsn-comms-markdown.test.ts: { baseline: fail }
+    graphcraft/test/gsn-comms-previews.test.ts: { baseline: fail }
+    graphcraft/test/gsn-comms-select.test.ts: { baseline: fail }
+
+style:
+  formatted:
+    "*": { baseline: pass }
+    ".agents/skills/quartz-5/SKILL.md": { baseline: fail }
+    AGENTS.md: { baseline: fail }
+    DESIGN.md: { baseline: fail }
+    README.md: { baseline: fail }
+    content/README.md: { baseline: fail }
+    content/about.md: { baseline: fail }
+    content/chat.md: { baseline: fail }
+    "content/independent scientist.md": { baseline: fail }
+    content/index.md: { baseline: fail }
+    content/now.md: { baseline: fail }
+    content/skill-tree.md: { baseline: fail }
+    graphcraft/README.md: { baseline: fail }
+    graphcraft/src/components/HairlineFigure.tsx: { baseline: fail }
+    graphcraft/src/components/scripts/bench.inline.ts: { baseline: fail }
+    graphcraft/src/components/scripts/gsn-comms.ts: { baseline: fail }
+    graphcraft/src/components/scripts/orb.inline.ts: { baseline: fail }
+    graphcraft/src/components/scripts/poem.inline.ts: { baseline: fail }
+    graphcraft/src/components/scripts/programme.inline.ts: { baseline: fail }
+    graphcraft/src/components/scripts/text-cycler.inline.ts: { baseline: fail }
+    graphcraft/src/components/scripts/venn.inline.ts: { baseline: fail }
+    graphcraft/src/components/styles/graphsociety/_note.scss: { baseline: fail }
+    graphcraft/src/graphcraft.ts: { baseline: fail }
+    graphcraft/src/util/ascii.ts: { baseline: fail }
+    quartz/plugins/loader/config-loader.ts: { baseline: fail }
+    quartz/static/highlightjs/core-11.12.0.min.js: { baseline: fail }
+    quartz/styles/notfound.scss: { baseline: fail }
+    quartz/util/articleMarkdown.test.ts: { baseline: fail }
+
+testing:
+  tests:
+    "*": { baseline: pass }
+    graphcraft/test/landing-page.test.ts: { baseline: fail }
+    "quartz/cli/plugin-validation.test.js > quartz.config.default.yaml has no plugin entry problems": { baseline: fail }
+    quartz/cli/templates.test.js: { baseline: fail }

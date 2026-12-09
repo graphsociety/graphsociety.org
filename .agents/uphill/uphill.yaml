@@ -1,0 +1,199 @@
+# Uphill scores graphsociety.org against its targets. Run `uphill` from the repository root, or
+# `uphill footprint` for one category. Targets live in uphill.baseline.yaml.
+#
+# The scripts build the production site into `.uphill/`, never `public/`, so the dev server keeps
+# running untouched. Their tools install from `.agents/uphill/package.json` with
+# `bun install --cwd .agents/uphill`. Lighthouse needs Chrome or Chromium (set CHROME_PATH).
+#
+# Categories run in this order. A category whose script writes a time runs 5 rounds, and Uphill
+# scores the median, so the Lighthouse categories take about 8 minutes. Run them alone with
+# `uphill performance`.
+
+# The author's surface: `quartz build` of every note. One script writes `build`, `footprint`, and
+# `content`, so they share each round.
+build:
+  run: bun .agents/uphill/metrics/site.ts
+  description: The Quartz build of the whole site, as deploy.sh runs it.
+  # Wall time of one `quartz build` with a warm `.quartz-cache`. It took 2.3 s on 2026-12-08 for 6
+  # notes. The target is a tenth of that, near Node's start-up and one pass over the notes.
+  build-time:
+    poor: 2500ms
+    description: Keep the build fast. Do no work per build that does not depend on the notes.
+  # Peak resident memory of the build process. It peaked at 380 MB on 2026-12-08 for 6 notes, so
+  # the target is about a quarter: Node's own ~50 MB plus the parsed notes and plugins.
+  build-memory:
+    varies: true
+    poor: 400MB
+    description: Keep the build's peak memory small. Stream or drop data that later passes do not read.
+
+footprint:
+  run: bun .agents/uphill/metrics/site.ts
+  description: What each page sends before its first paint, read from the production build.
+  # Gzip bytes of each page's HTML. The target is half of the first round trip (below), so the
+  # HTML and its critical CSS fit in it together.
+  html-size:
+    description: Keep each page's HTML small. Do not inline large SVG figures or data. Load them after the first paint.
+  # Gzip bytes of the HTML plus every local stylesheet and classic script in <head>. TCP's
+  # initial congestion window is 10 segments, about 14.6 kB (RFC 6928), so the target lets a page
+  # paint after one round trip. Pages needed 94 to 148 kB on 2026-12-08.
+  critical-size:
+    poor: 100kB
+    description:
+      Make everything a page needs for its first paint fit in 14 kB gzipped. Inline or merge
+      the critical CSS, and load the rest of the CSS and every script without blocking the first render.
+  # Requests that block the first render: stylesheets and classic scripts in <head>, local and
+  # remote. Every page made 41 on 2026-12-08. The target is a single stylesheet.
+  render-blocking:
+    poor: 40
+    description:
+      Block the first render on at most one request. Merge component stylesheets, self-host the
+      fonts, and add `defer` or `type="module"` to each script in <head>.
+  # Bytes a deploy uploads, by top-level folder of the build. A tripwire without a target: the
+  # baseline records each size, so a large file that joins the deploy shows in review.
+  deploy-size:
+    description: Ship only files a page links to. Explain each new large file in the deploy.
+
+content:
+  run: bun .agents/uphill/metrics/site.ts
+  description: Whether readers can follow every link on the site.
+  # Whether every internal link on a page reaches a built page, and every fragment an element
+  # id. A wikilink to an unwritten note is a 404 for a reader, whatever Obsidian shows.
+  links:
+    description:
+      Link only to notes and headings that the site publishes. Write the note, or remove the
+      link, before deploying.
+
+# The reader's surface: each page in Lighthouse's default mobile configuration, with simulated
+# throttling. One script writes these four categories.
+performance:
+  run: bun .agents/uphill/metrics/lighthouse.ts
+  description: Lighthouse lab metrics and the resources behind them, for each page on a mobile profile.
+  # The five lab metrics carry Lighthouse 13's weights (10, 25, 10, 30, 25). Lighthouse's own
+  # control points (good and poor) describe the median of the web. A small static research site
+  # targets a fraction of "good", near the floor of one round trip on its 150 ms network.
+  # Lighthouse: good 1.8 s, poor 3 s. Pages took 5.2 to 6.3 s on 2026-12-08.
+  first-contentful-paint:
+    weight: 10
+    poor: 5000ms
+    description: Paint the first text after one round trip. Remove render-blocking CSS, scripts, and font requests.
+  # Lighthouse: good 2.5 s, poor 4 s. The skill's static-site target is 1 s. Pages took 5.4 to
+  # 10.5 s on 2026-12-08.
+  largest-contentful-paint:
+    weight: 25
+    poor: 6000ms
+    description:
+      Paint each page's largest text or figure within 1 s on a mobile profile. Render it from the
+      HTML, not from a script or a late font.
+  # Lighthouse: good 3.4 s, poor 5.8 s.
+  speed-index:
+    weight: 10
+    poor: 6000ms
+    description: Show the page's content in the first round trips. Do not hide content until scripts or fonts load.
+  # Lighthouse: good 200 ms, poor 600 ms. The skill-tree page blocked for 428 ms on 2026-12-08.
+  total-blocking-time:
+    weight: 30
+    poor: 200ms
+    description: Keep every task on the main thread under 50 ms. Split long work, and run it after the first paint.
+  # Lighthouse: good 0.1, poor 0.25. The target is a tenth of "good": reserve space for each figure
+  # and font swap so nothing moves.
+  cumulative-layout-shift:
+    weight: 25
+    poor: 0.05
+    description: Reserve the space of each figure, graph, and late font, so nothing moves after the first paint.
+  # Main-thread work while loading, from Lighthouse's breakdown. Lighthouse flags more than 2 s.
+  # Pages spent 1.2 to 11.9 s on 2026-12-08, most of it in style, layout, and script.
+  main-thread-time:
+    weight: 5
+    poor: 2500ms
+    description: Keep a page's main-thread work under 500 ms. Run graph layouts and figures only when they come into view.
+  # Elements in the page, from Lighthouse's DOM size insight. Lighthouse warns at 800 and flags
+  # 1,400. The home page had 1,614 on 2026-12-08.
+  dom-size:
+    weight: 5
+    poor: 800
+    description: Keep each page under 300 elements. Draw repeated marks in one SVG path or a canvas, not one element each.
+  # Requests the page makes while loading. A text page needs its HTML, one stylesheet, a script,
+  # and a few font files. Pages made 90 to 96 on 2026-12-08.
+  requests:
+    weight: 5
+    poor: 90
+    description: Load each page in about 10 requests. Bundle scripts and stylesheets, and import a feature's code only on pages that use it.
+  # Bytes the page transfers while loading: gzip for local text, received bytes for remote
+  # files. Pages weighed 544 to 669 kB on 2026-12-08, with 274 kB of script and three web fonts.
+  page-weight:
+    weight: 5
+    poor: 600kB
+    description: Keep each page under 150 kB. Subset and self-host the fonts, and load only the scripts the page uses.
+  # Gzip bytes of every script the page loads, including those it imports at run time. Each page
+  # loaded the same 274 kB in 42 scripts on 2026-12-08. The target is a tenth.
+  script-size:
+    weight: 5
+    poor: 270kB
+    description: Keep each page's scripts under 30 kB gzipped. Import the graph, chat, and search only where they run.
+  # Whether the page loads anything from another origin. Each origin costs a DNS lookup, a TCP
+  # connection, and a TLS handshake (three round trips) and tells that origin who reads the page.
+  third-party:
+    weight: 5
+    description: Serve every font, script, and stylesheet from graphsociety.org. Do not load from font services or CDNs.
+  # Live JavaScript heap after the page settles and a full garbage collection. An empty page uses
+  # about 1 MB. Pages used 6.2 to 8.3 MB on 2026-12-08.
+  js-heap:
+    weight: 5
+    varies: true
+    poor: 6.5MB
+    description: Keep each page's JavaScript heap under 1.5 MB. Release graph and chat state when the reader leaves them.
+
+accessibility:
+  run: bun .agents/uphill/metrics/lighthouse.ts
+  description: Each Lighthouse accessibility audit with weight, for each page.
+  # One check per page and audit, which passes at a Lighthouse audit score of 0.9.
+  accessibility:
+    description:
+      Make each page pass every Lighthouse accessibility audit. Meet WCAG contrast in both
+      themes, give each page one `main` landmark, and give every control a label and a 24 px target.
+
+best-practices:
+  run: bun .agents/uphill/metrics/lighthouse.ts
+  title: Best Practices
+  description: Each Lighthouse best-practices audit with weight, for each page.
+  best-practices:
+    description: Make each page pass every Lighthouse best-practices audit. Log no errors to the console.
+
+seo:
+  run: bun .agents/uphill/metrics/lighthouse.ts
+  title: SEO
+  description: Each Lighthouse SEO audit with weight, for each page.
+  seo:
+    description: Make each page pass every Lighthouse SEO audit.
+
+# The code's surface: the project's own checks, one item per file or test. One script writes
+# these three categories, and the shared names merge with any Uphill pack added later.
+correctness:
+  run: bun .agents/uphill/metrics/code.ts
+  description: Type errors and lint problems in the site and in Graphcraft.
+  # Whether each TypeScript program type-checks: the site's tsconfig.json and Graphcraft's. One
+  # item per program, so one type error halves the score. The note names each error.
+  types:
+    description: Fix every type error. Run `npx tsc --noEmit` at the root and in graphcraft/.
+  # Whether each file Graphcraft's ESLint configuration reads has no problems, warnings included,
+  # as its `lint` script requires (`--max-warnings=0`).
+  lint:
+    description:
+      Fix every ESLint problem in Graphcraft, warnings included. Pair each `addEventListener` with
+      `window.addCleanup()`, and avoid `any` and empty blocks.
+
+style:
+  run: bun .agents/uphill/metrics/code.ts
+  description: Prettier formatting of every file Prettier reads.
+  # Whether each file matches Prettier's output with its nearest configuration and ignore files,
+  # as `npm run check` and Graphcraft's `format` script run it.
+  formatted:
+    description: Format every file with Prettier and the configuration nearest it (`npx prettier --write`).
+
+testing:
+  run: bun .agents/uphill/metrics/code.ts
+  description: Whether each test passes, in the site's suite and Graphcraft's.
+  # One check per test: `npm test` (Node's test runner) and Graphcraft's Vitest suite. A file that
+  # fails to load is one failing item.
+  tests:
+    description: Keep every test passing. Fix the code or the test. Do not skip it.
