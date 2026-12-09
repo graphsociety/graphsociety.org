@@ -1,5 +1,6 @@
 import { StaticResources } from "../util/resources"
 import { BuildCtx } from "../util/ctx"
+import { selfHostVendored } from "../util/vendor"
 
 export function getStaticResourcesFromPlugins(ctx: BuildCtx) {
   const staticResources: StaticResources = {
@@ -11,7 +12,16 @@ export function getStaticResourcesFromPlugins(ctx: BuildCtx) {
   for (const transformer of [...ctx.cfg.plugins.transformers, ...ctx.cfg.plugins.emitters]) {
     const res = transformer.externalResources ? transformer.externalResources(ctx) : {}
     if (res?.js) {
-      staticResources.js.push(...res.js)
+      // Scripts that plugins load from CDNs, or that load from them (KaTeX's), use the
+      // self-hosted copies. renderPage rewrites additionalHead, which is markup.
+      const selfHost = (text: string) => selfHostVendored(text, ctx.cfg.configuration.baseUrl)
+      staticResources.js.push(
+        ...res.js.map((r) =>
+          r.contentType === "inline"
+            ? { ...r, script: selfHost(r.script) }
+            : { ...r, src: selfHost(r.src) },
+        ),
+      )
     }
     if (res?.css) {
       staticResources.css.push(...res.css)

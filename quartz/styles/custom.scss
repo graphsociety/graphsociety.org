@@ -1,10 +1,16 @@
 // The `graphsociety` frame's styles ship with it, from graphcraft (src/components/styles).
 @use "./notfound.scss";
+@use "./fonts.scss";
 
 // Site-wide base, unlayered. Colours come from the Quartz theme tokens (quartz.config.yaml),
 // which carry the Graph Society palette: paper/ink in light mode, field/mote in dark.
 :root {
   color-scheme: light;
+  // Each self-hosted face is followed by its metric-matched fallback (fonts.scss).
+  --titleFont: "Cormorant Garamond", "Cormorant Garamond Fallback", serif;
+  --headerFont: "Cormorant Garamond", "Cormorant Garamond Fallback", serif;
+  --bodyFont: "DM Sans", "DM Sans Fallback", sans-serif;
+  --codeFont: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, monospace;
 }
 :root[saved-theme="dark"] {
   color-scheme: dark;

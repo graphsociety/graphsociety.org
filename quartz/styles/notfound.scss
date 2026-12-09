@@ -3,10 +3,10 @@
 // the graphcraft masthead (--gs-*) and the notes frame (--gsn-*), keyed off `saved-theme`.
 
 html:has(.gs-404) {
-  --gs404-paper: #dedbd4;
+  --gs404-paper: #f3f1ec;
   --gs404-ink: #181714;
   --gs404-graphite: #5d5a55;
-  --gs404-rule: #c3bfb6;
+  --gs404-rule: #d0cec9;
   --gs404-serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
   --gs404-carrot: #ff973f;
   --gs404-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;

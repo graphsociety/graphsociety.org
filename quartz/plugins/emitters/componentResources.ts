@@ -25,6 +25,7 @@ import {
 import { Features, transform } from "lightningcss"
 import { transform as transpile } from "esbuild"
 import { write } from "./helpers"
+import { selfHostVendored } from "../../util/vendor"
 
 /**
  * Content hash for cache-busting file names (`postscript-<hash>.js`). Not a password or security
@@ -68,10 +69,13 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
     for (const a of normalizeResource(afterDOMLoaded)) componentResources.afterDOMLoaded.add(a)
   }
 
+  // Plugin scripts that load libraries from CDNs (the graph's d3 and pixi.js) load the
+  // self-hosted copies instead.
+  const selfHost = (script: string) => selfHostVendored(script, ctx.cfg.configuration.baseUrl)
   return {
     css: [...componentResources.css],
-    beforeDOMLoaded: [...componentResources.beforeDOMLoaded],
-    afterDOMLoaded: [...componentResources.afterDOMLoaded],
+    beforeDOMLoaded: [...componentResources.beforeDOMLoaded].map(selfHost),
+    afterDOMLoaded: [...componentResources.afterDOMLoaded].map(selfHost),
     componentCssStrings: new Set(componentResources.css),
   }
 }

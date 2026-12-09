@@ -1,4 +1,5 @@
 import { render } from "preact-render-to-string"
+import { selfHostVendored } from "../util/vendor"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
 import {
@@ -403,5 +404,6 @@ export function renderPage(
     </html>
   )
 
-  return "<!DOCTYPE html>\n" + render(doc)
+  // Plugins' CDN links (KaTeX's stylesheet among them) point at the self-hosted copies.
+  return selfHostVendored("<!DOCTYPE html>\n" + render(doc), cfg.baseUrl)
 }

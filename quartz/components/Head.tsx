@@ -5,6 +5,8 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 
+const localFontPreloads = ["dm-sans.woff2", "cormorant-garamond.woff2", "ibm-plex-mono-400.woff2"]
+
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
@@ -47,6 +49,18 @@ export default (() => {
         {coreScript && coreScript.contentType === "external" && (
           <link rel="preload" href={coreScript.src} as="script" />
         )}
+        {/* Self-hosted roman faces (quartz/styles/fonts.scss), fetched alongside the stylesheet
+            so text usually paints in its own font; crossOrigin is required for font preloads. */}
+        {cfg.theme.fontOrigin === "local" &&
+          localFontPreloads.map((file) => (
+            <link
+              rel="preload"
+              href={joinSegments(baseDir, "static/fonts", file)}
+              as="font"
+              type="font/woff2"
+              crossOrigin="anonymous"
+            />
+          ))}
         {cfg.theme.cdnCaching && cfg.theme.fontOrigin === "googleFonts" && (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,7 +71,6 @@ export default (() => {
             )}
           </>
         )}
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         {/* resizes-content: an on-screen keyboard shrinks the page (Chrome on Android), so
             fixed-height layouts such as Communications keep their composer above it. */}
         <meta
