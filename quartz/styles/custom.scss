@@ -25,6 +25,10 @@ input:focus-visible {
   outline: 1px solid var(--dark);
   outline-offset: 4px;
 }
+// Clicking into the comments focuses their frame; the control inside shows its own focus.
+#gsn-app iframe.giscus-frame:focus-visible {
+  outline: none;
+}
 pre {
   max-width: 100%;
   overflow-x: auto;

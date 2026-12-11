@@ -123,82 +123,264 @@ main *:not(img) {
   border-radius: 0 !important;
 }
 
-/* Counts, controls and dates are instrument labels: small, monospaced, upper case. */
+/* Links that are labels: no underline until the pointer is on them. */
 main
-  :is(
-    .gsc-comments-count,
-    .gsc-comments-count-separator,
-    .gsc-replies-count,
-    .gsc-reactions-count
-  ) {
-  color: var(--gsn-muted);
-  font: 400 11px/1.5 var(--gsn-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  :is(.gsc-header, .gsc-comment-header, .gsc-reply-header, .gsc-comment-box-bottom)
+  :is(a, button),
+main :is(.gsc-header, .gsc-comment-header, .gsc-reply-header) a * {
+  text-decoration: none;
 }
-main .gsc-comments-count a {
-  color: inherit;
+main .link-secondary:hover {
+  color: var(--gsn-fg);
 }
-main :is(.btn, .gsc-comment-box-tabs button, .gsc-pagination-button, .gsc-comment-replies-count) {
+main .markdown a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Counts, controls and dates are instrument labels: small and monospaced. */
+main .gsc-left-header :is(h4, em),
+main .gsc-reactions-count,
+main :is(.btn, .gsc-comment-box-tabs button, .gsc-pagination-button, .gsc-comment-replies-count),
+main .gsc-comment-box-bottom > button,
+main :is(.gsc-comment-author, .gsc-reply-author) :is(time, .color-box-border-info),
+main :is(.gsc-comment-edited, .gsc-reply-edited) {
   font: 400 11px/20px var(--gsn-mono);
   letter-spacing: 0.06em;
+}
+main .gsc-left-header :is(h4, h4 a, em),
+main .gsc-reactions-count,
+main .gsc-comment-replies-count,
+main .gsc-comment-box-bottom > button {
+  color: var(--gsn-muted);
+}
+main .gsc-left-header h4,
+main .gsc-reactions-count,
+main :is(.btn, .gsc-comment-box-tabs button, .gsc-pagination-button, .gsc-comment-replies-count),
+main .gsc-comment-box-bottom > button,
+main .color-box-border-info.font-medium {
   text-transform: uppercase;
 }
-main :is(.gsc-comment-author, .gsc-reply-author) time {
-  font: 400 11px/1.5 var(--gsn-mono);
+main :is(.gsc-comment-author, .gsc-reply-author) .color-box-border-info {
+  padding: 0 6px;
+  border-color: var(--gsn-rule);
+  color: var(--gsn-muted);
+  font-size: 10px;
+  line-height: 18px;
+}
+/* Over giscus's own utility classes, which carry an id. */
+main .gsc-left-header h4 a:not(:hover) {
+  text-decoration: none !important;
+}
+main .gsc-left-header em,
+main .gsc-comment-box-bottom > button {
+  font-size: 11px !important;
+}
+main .color-box-border-info.font-medium {
+  text-transform: uppercase !important;
 }
 main .btn-primary .octicon {
   color: inherit;
 }
+main .btn-primary:disabled {
+  border-color: var(--gsn-rule);
+  cursor: not-allowed;
+}
 
-/* The comment box: one panel, parted by grooves. */
-main .gsc-comment-box-tabs {
-  border-color: var(--gsn-line);
-  background: var(--gsn-shade-card);
+/* Sort order: two words, the chosen one in ink. */
+main .BtnGroup-item,
+main .BtnGroup-item.BtnGroup-item--selected {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+main .BtnGroup-item .btn {
+  padding: 2px 8px;
+  background: none;
+  color: var(--gsn-muted);
+}
+main .BtnGroup-item:last-child .btn {
+  padding-inline-end: 0;
+}
+main .BtnGroup-item .btn:hover,
+main .BtnGroup-item--selected .btn {
+  color: var(--gsn-fg);
+}
+
+/* The comment box: one frame, with its field running edge to edge. */
+main .gsc-comment-box:not(.gsc-comment-box-is-reply),
+main .gsc-comment .gsc-comment-box {
+  border: 1px solid var(--gsn-rule);
+  background: var(--gsn-panel);
+}
+main .gsc-comment-box-tabs,
+main .gsc-comment .gsc-comment-box-tabs {
+  border: 0;
+  background: none;
+}
+main .gsc-comment-box-tabs > :first-child {
+  margin: 0 4px;
+}
+main .gsc-comment-box-tabs > :first-child button {
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+}
+main .gsc-comment-box-tabs button:hover {
+  color: var(--gsn-fg);
+}
+main .gsc-comment-box-md-toolbar {
+  margin: 0 12px;
+}
+main .gsc-comment-box-main {
+  margin: 0;
 }
 main .gsc-comment-box-textarea {
-  border: 1px solid var(--gsn-line-strong);
-  border-bottom: 0;
-  background: var(--gsn-raise);
+  display: block;
+  padding: 8px 16px;
+  border: 0;
+  background: none;
   color: var(--gsn-fg);
   line-height: 1.6;
+  caret-color: var(--gsn-link);
 }
 main .gsc-comment-box-textarea::placeholder {
   color: var(--gsn-muted);
   opacity: 1;
 }
 main .gsc-comment-box-textarea-extras {
-  border: 1px solid var(--gsn-line-strong);
-  border-top: 1px solid var(--gsn-line);
-  background: var(--gsn-raise);
+  padding: 4px 16px;
+  border: 0;
+  background: none;
 }
 main .gsc-comment-box-preview {
-  border-bottom: 1px solid var(--gsn-line);
+  padding: 8px 16px;
+  border: 0;
 }
-main :is(.gsc-replies, .gsc-reply-box) {
-  border-color: var(--gsn-line);
+main .gsc-comment-box-bottom {
+  margin: 0;
+  padding: 8px 8px 8px 16px;
+  border-top: 1px solid var(--gsn-line);
+}
+
+/* Comments: entries in a ledger, ruled apart, the text hung under the name. */
+main .gsc-timeline {
+  gap: 0;
+}
+main .gsc-comment > div {
+  border: 0;
+  border-top: 1px solid var(--gsn-rule);
+  background: none;
+}
+main .gsc-comment-header {
+  padding: 16px 0 0;
+}
+main .gsc-comment-content,
+main .gsc-comment-content.minimized {
+  border: 0;
+  padding: 8px 0 12px 38px;
+}
+main .markdown {
+  line-height: 1.6;
+}
+main .markdown :is(h1, h2) {
+  border: 0;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+main .markdown hr {
+  height: 1px;
+  border: 0;
+  background: var(--gsn-rule);
+}
+main .markdown blockquote {
+  border-inline-start: 1px solid var(--gsn-rule);
+}
+main .gsc-comment-reactions {
+  margin-inline-start: 30px;
+}
+main .gsc-comment-replies-count {
+  margin-inline-end: 0;
+}
+main .gsc-replies {
+  margin-inline-start: 22px;
+  padding-top: 0;
+  border: 0;
+  background: none;
+}
+main .gsc-reply {
+  padding-inline-end: 0;
 }
 main .gsc-tl-line {
   width: 1px;
   background: var(--gsn-rule);
 }
-
-/* Full ink marks focus and hover. */
-main .gsc-comment-box-write:focus-within,
-main .form-control:focus {
-  box-shadow: 0 0 0 1px var(--gsn-fg);
+main .gsc-reply-box {
+  padding: 0 0 20px 38px;
+  border: 0;
+  background: none;
 }
-main .gsc-comment-box-textarea:focus {
-  border-color: var(--gsn-line-strong);
+main .gsc-reply-box .form-control {
+  padding: 6px 12px;
+  border: 1px solid var(--gsn-rule) !important;
+  background: none;
+  color: var(--gsn-muted);
+}
+main .gsc-comment .gsc-comment-box {
+  width: auto;
+  margin: 0 0 20px 38px;
+}
+@media (max-width: 480px) {
+  main .gsc-comment-content,
+  main .gsc-comment-content.minimized,
+  main .gsc-reply-box {
+    padding-inline-start: 0;
+  }
+  main .gsc-comment-reactions,
+  main .gsc-comment .gsc-comment-box {
+    margin-inline-start: 0;
+  }
+  main .gsc-replies {
+    margin-inline-start: -16px;
+  }
+}
+
+/* Votes and reactions: bare marks, in ink once given. */
+main .gsc-social-reaction-summary-item,
+main .gsc-reactions-button {
+  border-color: transparent;
+  background: none;
+}
+main .gsc-reactions-button {
+  color: var(--gsn-muted);
+}
+main .gsc-social-reaction-summary-item.has-reacted {
+  border-color: transparent;
+  background: none;
+  color: var(--gsn-fg);
+}
+main :is(.gsc-social-reaction-summary-item:hover:enabled, .gsc-reactions-button:hover),
+main :is(.gsc-toolbar-item, .gsc-reactions-button.popover-only):is(:hover, :focus) {
+  color: var(--gsn-fg);
+}
+
+/* A field in use darkens its one border a step, as the chat composer does. Controls reached by
+   keyboard take the site's focus ring. */
+main .gsc-comment-box-write:focus-within,
+main .gsc-comment-box-textarea:focus,
+main .form-control:focus {
+  outline: none;
   box-shadow: none;
 }
-main :is(a, button, summary, [role="button"], input):focus-visible {
-  outline: 1px solid var(--gsn-fg);
-  outline-offset: 2px;
+main .gsc-comment-box:has(textarea:focus),
+main .gsc-reply-box .form-control:is(:hover, :focus) {
+  border-color: var(--gsn-line-strong) !important;
 }
-main :is(.gsc-toolbar-item, .gsc-reactions-button.popover-only):is(:hover, :focus),
-main .link-secondary:hover {
-  color: var(--gsn-fg);
+main :is(a, button, summary, [role="button"], input):focus-visible {
+  outline: 1px solid var(--gsn-link);
+  outline-offset: 2px;
 }
 
 /* In place of images giscus fetches from GitHub. */
