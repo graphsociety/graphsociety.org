@@ -1,4 +1,4 @@
-# the name by which the project can be referenced within Serena/when chatting with the LLM.
+# https://oraios.github.io/serena/02-usage/010_installation.html
 project_name: "graphsociety.org"
 language_servers:
 - typescript
