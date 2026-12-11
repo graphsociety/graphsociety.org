@@ -1,0 +1,217 @@
+/* Giscus styles shared by dark.css and light.css, which set the --gsn-* palette.
+   Giscus loads a theme with CORS, so nginx must send Access-Control-Allow-Origin for this
+   folder and for static/fonts. The "main" prefix outranks giscus's own class rules. */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2");
+}
+
+main {
+  --gsn-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-family-monospace: var(--gsn-mono);
+
+  --color-fg-default: var(--gsn-fg);
+  --color-fg-muted: var(--gsn-muted);
+  --color-fg-subtle: var(--gsn-muted);
+  --color-canvas-default: var(--gsn-panel);
+  --color-canvas-overlay: var(--gsn-raise);
+  --color-canvas-inset: var(--gsn-shade-code);
+  --color-canvas-subtle: var(--gsn-shade-card);
+  --color-border-default: var(--gsn-line-strong);
+  --color-border-muted: var(--gsn-line);
+  --color-neutral-muted: var(--gsn-shade-code);
+  --color-accent-fg: var(--gsn-link);
+  --color-accent-emphasis: var(--gsn-fg);
+  --color-accent-muted: var(--gsn-line-strong);
+  --color-accent-subtle: var(--gsn-shade-press);
+  --color-success-fg: var(--gsn-tip);
+  --color-attention-fg: var(--gsn-caution);
+  --color-attention-muted: var(--gsn-line-strong);
+  --color-attention-subtle: var(--gsn-shade-card);
+  --color-danger-fg: var(--gsn-danger);
+  --color-danger-muted: var(--gsn-line-strong);
+  --color-danger-subtle: var(--gsn-shade-card);
+  --color-scale-gray-7: var(--gsn-shade-hover);
+  --color-scale-blue-8: var(--gsn-shade-press);
+  --color-social-reaction-bg-hover: var(--gsn-shade-hover);
+  --color-social-reaction-bg-reacted-hover: var(--gsn-shade-press);
+  --color-primer-shadow-inset: none;
+
+  --color-btn-text: var(--gsn-fg);
+  --color-btn-border: var(--gsn-line-strong);
+  --color-btn-hover-bg: var(--gsn-shade-hover);
+  --color-btn-hover-border: var(--gsn-fg);
+  --color-btn-active-bg: var(--gsn-shade-press);
+  --color-btn-active-border: var(--gsn-fg);
+  --color-btn-selected-bg: var(--gsn-shade-press);
+  --color-btn-primary-text: var(--gsn-bg);
+  --color-btn-primary-bg: var(--gsn-fg);
+  --color-btn-primary-border: var(--gsn-fg);
+  --color-btn-primary-hover-bg: var(--gsn-muted);
+  --color-btn-primary-hover-border: var(--gsn-muted);
+  --color-btn-primary-selected-bg: var(--gsn-muted);
+  --color-btn-primary-disabled-text: var(--gsn-muted);
+  --color-btn-primary-disabled-border: var(--gsn-line-strong);
+  --color-segmented-control-button-bg: var(--gsn-shade-press);
+  --color-segmented-control-button-selected-border: var(--gsn-line-strong);
+  --color-action-list-item-default-hover-bg: var(--gsn-shade-hover);
+  --color-btn-bg: transparent;
+  --color-btn-primary-disabled-bg: transparent;
+  --color-segmented-control-bg: transparent;
+  --color-btn-shadow: 0 0 transparent;
+  --color-btn-inset-shadow: 0 0 transparent;
+  --color-btn-primary-shadow: 0 0 transparent;
+  --color-btn-primary-inset-shadow: 0 0 transparent;
+  --color-btn-primary-selected-shadow: 0 0 transparent;
+
+  --color-prettylights-syntax-comment: var(--gsn-muted);
+  --color-prettylights-syntax-constant: var(--gsn-code-number);
+  --color-prettylights-syntax-entity: var(--gsn-code-name);
+  --color-prettylights-syntax-storage-modifier-import: var(--gsn-fg);
+  --color-prettylights-syntax-entity-tag: var(--gsn-code-name);
+  --color-prettylights-syntax-keyword: var(--gsn-code-keyword);
+  --color-prettylights-syntax-string: var(--gsn-code-string);
+  --color-prettylights-syntax-variable: var(--gsn-code-number);
+  --color-prettylights-syntax-string-regexp: var(--gsn-code-string);
+  --color-prettylights-syntax-markup-list: var(--gsn-code-number);
+  --color-prettylights-syntax-markup-heading: var(--gsn-code-name);
+  --color-prettylights-syntax-markup-italic: var(--gsn-fg);
+  --color-prettylights-syntax-markup-bold: var(--gsn-fg);
+  --color-prettylights-syntax-markup-deleted-text: var(--gsn-danger);
+  --color-prettylights-syntax-markup-inserted-text: var(--gsn-tip);
+  --color-prettylights-syntax-markup-changed-text: var(--gsn-caution);
+  --color-prettylights-syntax-markup-ignored-text: var(--gsn-muted);
+  --color-prettylights-syntax-meta-diff-range: var(--gsn-code-keyword);
+  --color-prettylights-syntax-invalid-illegal-text: var(--gsn-danger);
+  --color-prettylights-syntax-carriage-return-text: var(--gsn-danger);
+  --color-prettylights-syntax-brackethighlighter-unmatched: var(--gsn-danger);
+  --color-prettylights-syntax-brackethighlighter-angle: var(--gsn-muted);
+  --color-prettylights-syntax-sublimelinter-gutter-mark: var(--gsn-muted);
+  --color-prettylights-syntax-constant-other-reference-link: var(--gsn-code-string);
+  --color-prettylights-syntax-invalid-illegal-bg: var(--gsn-shade-code);
+  --color-prettylights-syntax-carriage-return-bg: var(--gsn-shade-code);
+  --color-prettylights-syntax-markup-deleted-bg: var(--gsn-shade-code);
+  --color-prettylights-syntax-markup-inserted-bg: var(--gsn-shade-code);
+  --color-prettylights-syntax-markup-changed-bg: var(--gsn-shade-code);
+  --color-prettylights-syntax-markup-ignored-bg: var(--gsn-shade-code);
+
+  color: var(--gsn-fg);
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Square corners, as on the rest of the site; only portraits stay round. */
+main *:not(img) {
+  border-radius: 0 !important;
+}
+
+/* Counts, controls and dates are instrument labels: small, monospaced, upper case. */
+main
+  :is(
+    .gsc-comments-count,
+    .gsc-comments-count-separator,
+    .gsc-replies-count,
+    .gsc-reactions-count
+  ) {
+  color: var(--gsn-muted);
+  font: 400 11px/1.5 var(--gsn-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+main .gsc-comments-count a {
+  color: inherit;
+}
+main :is(.btn, .gsc-comment-box-tabs button, .gsc-pagination-button, .gsc-comment-replies-count) {
+  font: 400 11px/20px var(--gsn-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+main :is(.gsc-comment-author, .gsc-reply-author) time {
+  font: 400 11px/1.5 var(--gsn-mono);
+}
+main .btn-primary .octicon {
+  color: inherit;
+}
+
+/* The comment box: one panel, parted by grooves. */
+main .gsc-comment-box-tabs {
+  border-color: var(--gsn-line);
+  background: var(--gsn-shade-card);
+}
+main .gsc-comment-box-textarea {
+  border: 1px solid var(--gsn-line-strong);
+  border-bottom: 0;
+  background: var(--gsn-raise);
+  color: var(--gsn-fg);
+  line-height: 1.6;
+}
+main .gsc-comment-box-textarea::placeholder {
+  color: var(--gsn-muted);
+  opacity: 1;
+}
+main .gsc-comment-box-textarea-extras {
+  border: 1px solid var(--gsn-line-strong);
+  border-top: 1px solid var(--gsn-line);
+  background: var(--gsn-raise);
+}
+main .gsc-comment-box-preview {
+  border-bottom: 1px solid var(--gsn-line);
+}
+main :is(.gsc-replies, .gsc-reply-box) {
+  border-color: var(--gsn-line);
+}
+main .gsc-tl-line {
+  width: 1px;
+  background: var(--gsn-rule);
+}
+
+/* Full ink marks focus and hover. */
+main .gsc-comment-box-write:focus-within,
+main .form-control:focus {
+  box-shadow: 0 0 0 1px var(--gsn-fg);
+}
+main .gsc-comment-box-textarea:focus {
+  border-color: var(--gsn-line-strong);
+  box-shadow: none;
+}
+main :is(a, button, summary, [role="button"], input):focus-visible {
+  outline: 1px solid var(--gsn-fg);
+  outline-offset: 2px;
+}
+main :is(.gsc-toolbar-item, .gsc-reactions-button.popover-only):is(:hover, :focus),
+main .link-secondary:hover {
+  color: var(--gsn-fg);
+}
+
+/* In place of images giscus fetches from GitHub. */
+main .gsc-loading-image {
+  display: none;
+}
+main .pagination-loader-container {
+  background: linear-gradient(var(--gsn-rule), var(--gsn-rule)) center / 100% 1px no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

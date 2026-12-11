@@ -204,18 +204,18 @@ plugins:
       priority: 5
       condition: not-index
   - source: "@quartz-community/comments"
-    enabled: false
+    enabled: true
     options:
       provider: giscus
       options:
-        repo: TODO:username/repo-name
-        repoId: TODO:your-repo-id
+        repo: graphsociety/content
+        repoId: R_kgDOWH8uCw
         category: Announcements
-        categoryId: TODO:your-category-id
+        categoryId: DIC_kwDOWH8uC84DNOyc
         mapping: url
         strict: true
-        reactionsEnabled: true
-        inputPosition: bottom
+        reactionsEnabled: false
+        inputPosition: top
         lightTheme: light
         darkTheme: dark
         lang: en
